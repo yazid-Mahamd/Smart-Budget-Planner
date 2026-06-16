@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخطط الميزانية الذكي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>📊 مخطط الميزانية الذكي</h1>
+            <p>حل متكامل وبسيط لإدارة وتحليل مصاريفك الشهرية يدويًا 100%</p>
+        </header>
+
+        <main class="main-content">
+            <div class="col-inputs">
+                <div class="card">
+                    <h3>💰 إجمالي الدخل الشهري</h3>
+                    <div class="input-group">
+                        <input type="number" id="total-salary" placeholder="أدخل راتبك الشهري (مثال: 5000)" min="0">
+                        <button id="set-salary-btn">تأكيد</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>💸 إضافة مصروف جديد</h3>
+                    <div class="input-field">
+                        <input type="text" id="expense-title" placeholder="اسم المصروف (مثال: فاتورة الكهرباء)">
+                    </div>
+                    <div class="input-field">
+                        <input type="number" id="expense-amount" placeholder="المبلغ" min="0">
+                    </div>
+                    <div class="input-field">
+                        <select id="expense-category">
+                            <option value="housing">🏠 السكن والخدمات</option>
+                            <option value="food">🍏 الطعام والمشتريات</option>
+                            <option value="entertainment">🎮 الترفيه والخروج</option>
+                            <option value="other">📦 أخرى</option>
+                        </select>
+                    </div>
+                    <button id="add-expense-btn" class="btn-block">إضافة المصروف</button>
+                </div>
+            </div>
+
+            <div class="col-display">
+                <div class="balance-card safe" id="status-card">
+                    <h3>المبلغ المتبقي</h3>
+                    <span id="remaining-balance">0 ج.م</span>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <div class="history-header">
+                        <h3>📋 سجل المصاريف</h3>
+                        <select id="filter-category">
+                            <option value="all">كل الأقسام</option>
+                            <option value="housing">🏠 السكن</option>
+                            <option value="food">🍏 الطعام</option>
+                            <option value="entertainment">🎮 الترفيه</option>
+                            <option value="other">📦 أخرى</option>
+                        </select>
+                    </div>
+                    <ul id="expenses-list" class="expenses-list">
+                        <p class="empty-msg" id="empty-message">لا توجد مصاريف مضافة حتى الآن.</p>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
